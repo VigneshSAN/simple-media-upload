@@ -32,6 +32,20 @@ http://<laptop-ip>:3000
 ```
 
 Do not use `localhost` on the phone.
+Development mode allows Next.js dev resources from the laptop's current LAN
+IPv4 addresses. Restart the dev server if the laptop's network address changes.
+
+### Development LAN check
+
+Whenever you (or your coding assistant) start the project in development mode:
+
+1. Open the printed mobile URL on a device on the same network and reload the page.
+2. Check the frontend terminal output for `Blocked cross-origin request` warnings
+   involving Next.js development resources.
+3. If warnings appear, confirm the URL uses the laptop's current LAN IPv4 address
+   and restart `npm run dev`. The allowlist is collected from network interfaces at
+   startup in [next.config.mjs](frontend/next.config.mjs); do not replace it with a
+   blanket wildcard.
 
 Select files with **Choose photos or videos**, **Photos**, or **Videos** first;
 the Upload files button becomes available once files are selected. If an open
