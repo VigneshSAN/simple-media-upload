@@ -117,3 +117,18 @@ test("returns distinct indexes for files with the same name and different outcom
   assert.equal(fs.existsSync(invalid.path), false);
   assert.deepEqual(fs.readFileSync(result.uploadedFiles[0].path), Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
 });
+
+test("stores photos and videos together in the current year folder", () => {
+  const photo = makeFile("year-photo", "year-photo.jpg", Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
+  const video = makeFile("year-video", "year-video.mp4", Buffer.from("00000018667479706d703432", "hex"));
+  const result = processUploadedFiles([photo, video]);
+  const year = String(new Date().getFullYear());
+
+  assert.equal(result.failedFiles.length, 0);
+  assert.equal(result.uploadedFiles.length, 2);
+  for (const uploaded of result.uploadedFiles) {
+    assert.equal(path.dirname(uploaded.path), path.join(root, year));
+  }
+  assert.equal(fs.existsSync(path.join(root, "Photos")), false);
+  assert.equal(fs.existsSync(path.join(root, "Videos")), false);
+});
