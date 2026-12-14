@@ -1,0 +1,70 @@
+# Simple Media Upload
+
+A local-only full-stack app for sending photos and videos from a phone or desktop to folders on your laptop.
+
+## Requirements
+
+- Node.js 20 or newer
+- npm
+
+## Install
+
+```bash
+npm install
+npm install --prefix frontend
+npm install --prefix backend
+```
+
+## Start
+
+From the project root:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000` on the laptop.
+
+The terminal prints the laptop's LAN address. On a phone connected to the same Wi-Fi, open:
+
+```text
+http://<laptop-ip>:3000
+```
+
+Do not use `localhost` on the phone.
+
+Select files with **Choose photos or videos**, **Photos**, or **Videos** first;
+the Upload files button becomes available once files are selected. If an open
+page does not respond after an update, reload it. Development WebSocket errors
+can prevent automatic refresh on some networks; they do not prevent uploads.
+
+## Storage
+
+Files are saved under `~/MediaUploads` by default:
+
+```text
+MediaUploads/
+  Photos/YYYY/MM/
+  Videos/YYYY/MM/
+  Temp/
+```
+
+Set a custom storage root before starting:
+
+```bash
+UPLOAD_DIR=/Users/your-name/MyUploads npm run dev
+```
+
+On macOS, you can add the value to a `.env` file, but this project also accepts shell environment variables. The maximum size defaults to 2 GB per file and can be changed with `MAX_FILE_SIZE` (bytes).
+
+Existing filenames are never overwritten. The app adds a numeric suffix when needed.
+
+## Commands
+
+- `npm run dev` - Start frontend and backend.
+- `npm run build` - Build frontend and backend.
+- `npm run start` - Start production frontend and built backend.
+- `npm run typecheck` - Run TypeScript checks.
+- `npm run lint` - Run frontend linting.
+
+The backend listens on `0.0.0.0:4000`. It is intended for a trusted local Wi-Fi network, not public internet exposure.
