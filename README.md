@@ -40,7 +40,9 @@ can prevent automatic refresh on some networks; they do not prevent uploads.
 
 ## Storage
 
-Files are saved under `~/MediaUploads` by default:
+Files are saved automatically in `Downloads/MediaUploads` on macOS and Windows.
+On Windows, the app uses the system Downloads folder, including if it has been
+moved. Existing files in the former `~/MediaUploads` location are not moved.
 
 ```text
 MediaUploads/
@@ -55,7 +57,7 @@ Set a custom storage root before starting:
 UPLOAD_DIR=/Users/your-name/MyUploads npm run dev
 ```
 
-On macOS, you can add the value to a `.env` file, but this project also accepts shell environment variables. The maximum size defaults to 2 GB per file and can be changed with `MAX_FILE_SIZE` (bytes).
+On Windows, set a custom location in PowerShell with `$env:UPLOAD_DIR = "C:\MyUploads"` before starting. The maximum size defaults to 2 GB per file and can be changed with the `MAX_FILE_SIZE` environment variable (bytes).
 
 Existing filenames are never overwritten. The app adds a numeric suffix when needed.
 
