@@ -39,6 +39,13 @@ page does not respond after an update, reload it. Development WebSocket errors
 can prevent automatic refresh on some networks; they do not prevent uploads.
 Uploads are streamed to the laptop, so multiple files do not need to fit in
 memory. The app shows any failed files separately so they can be retried.
+The browser may warn before refreshing or leaving while selecting, preparing,
+or uploading files. Mobile browsers may not show this warning if the browser
+is closed or the operating system suspends it.
+
+For regular transfers, use the production server (`npm run build`, then
+`npm run start`). Development mode can automatically reload when its
+connection or source files change, interrupting file selection or uploads.
 
 ## Storage
 
