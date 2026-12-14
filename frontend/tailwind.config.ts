@@ -5,7 +5,7 @@ const config: Config = {
   theme: {
     extend: {
       boxShadow: {
-        card: "0 12px 40px rgba(30, 64, 175, 0.08)",
+        card: "0 24px 70px rgba(37, 50, 102, 0.13)",
       },
     },
   },

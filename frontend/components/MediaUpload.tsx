@@ -118,17 +118,19 @@ export default function MediaUpload() {
   const readyCount = items.filter((item) => item.status === "READY" || item.status === "FAILED").length;
 
   return (
-    <div className="mx-auto flex min-h-[100svh] w-full max-w-[560px] flex-col justify-center px-4 py-8 sm:px-6 sm:py-10">
-      <section className="rounded-[22px] border border-slate-100 bg-white px-4 py-6 shadow-card sm:px-7 sm:py-8">
+    <div className="mx-auto flex min-h-[100svh] w-full max-w-[600px] flex-col justify-center px-4 py-8 sm:px-6 sm:py-12">
+      <section className="relative overflow-hidden rounded-[28px] border border-white/80 bg-white/90 px-4 py-6 shadow-card backdrop-blur-xl sm:px-8 sm:py-9">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400" />
         <header className="text-center">
-          <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-blue-50 text-blue-600">
+          <div className="mx-auto grid h-16 w-16 place-items-center rounded-[22px] bg-gradient-to-br from-indigo-600 via-violet-600 to-cyan-500 text-white shadow-lg shadow-indigo-200/80">
             <CloudUpload className="h-8 w-8" strokeWidth={1.7} />
           </div>
-          <h1 className="mt-4 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Media Upload</h1>
-          <p className="mt-1 text-sm text-slate-500">Send photos and videos to your laptop</p>
+          <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-600">Local media transfer</p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-[28px]">Media Upload</h1>
+          <p className="mt-2 text-sm text-slate-500">Send photos and videos to your laptop</p>
         </header>
 
-        <div className="mt-6">
+        <div className="mt-7">
           <FileDropzone onFiles={addFiles} onSelectingChange={setSelecting} disabled={active} />
           <SelectedFiles items={items} onRemove={removeItem} onClear={clearItems} onRetry={retryFailed} disabled={active} />
           <UploadProgress progress={progress} active={active} />
@@ -138,7 +140,7 @@ export default function MediaUpload() {
             type="button"
             disabled={active || readyCount === 0}
             onClick={() => void performUpload(items.filter((item) => item.status === "READY" || item.status === "FAILED"))}
-            className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-bold text-white shadow-sm transition enabled:hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 px-4 text-sm font-bold text-white shadow-[0_12px_24px_rgba(79,70,229,0.22)] transition duration-200 enabled:hover:-translate-y-0.5 enabled:hover:shadow-[0_16px_30px_rgba(79,70,229,0.28)] disabled:cursor-not-allowed disabled:from-slate-300 disabled:via-slate-300 disabled:to-slate-300 disabled:text-slate-600 disabled:shadow-none"
           >
             {active ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : <Upload className="h-5 w-5" />}
             {active ? "Uploading..." : "Upload files"}
@@ -148,14 +150,14 @@ export default function MediaUpload() {
           )}
         </div>
 
-        <footer className="mt-6 space-y-2 border-t border-slate-100 pt-4 text-center text-xs text-slate-400">
+        <footer className="mt-7 space-y-2 border-t border-slate-100 pt-5 text-center text-xs text-slate-400">
           <div className="flex items-center justify-center gap-1.5">
-            <FolderCheck className="h-4 w-4" />
-            <span>Saved to your laptop · Photos / Videos</span>
+            <FolderCheck className="h-4 w-4 text-indigo-500" />
+            <span>Saved by year · Photos and videos together</span>
           </div>
           <p>
             Developed by{" "}
-            <a href="https://www.linkedin.com/in/vignesh-mohanraj-342109108/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+            <a href="https://www.linkedin.com/in/vignesh-mohanraj-342109108/" target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo-600 transition hover:text-cyan-700 hover:underline">
               Vignesh Mohanraj
             </a>
           </p>

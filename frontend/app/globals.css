@@ -9,8 +9,11 @@ body {
 
 body {
   margin: 0;
-  background: #ffffff;
-  color: #172033;
+  background:
+    radial-gradient(ellipse at 8% 8%, rgb(99 102 241 / 13%), transparent 34%),
+    radial-gradient(ellipse at 94% 88%, rgb(20 184 166 / 12%), transparent 30%),
+    #f4f6fb;
+  color: #1d2b45;
   font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -21,4 +24,10 @@ body {
 button,
 input {
   font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 3px;
 }
