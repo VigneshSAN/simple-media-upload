@@ -13,6 +13,7 @@ import { SelectedMedia } from "../types/upload.types";
 export default function MediaUpload() {
   const [items, setItems] = useState<SelectedMedia[]>([]);
   const [active, setActive] = useState(false);
+  const [selecting, setSelecting] = useState(false);
   const [progress, setProgress] = useState(0);
   const [status, setStatus] = useState<{ message: string; success: boolean | null }>({ message: "", success: null });
   const itemsRef = useRef(items);
@@ -22,6 +23,16 @@ export default function MediaUpload() {
   useEffect(() => () => {
     itemsRef.current.forEach((item) => { if (item.previewUrl) URL.revokeObjectURL(item.previewUrl); });
   }, []);
+
+  useEffect(() => {
+    if (!selecting && !active && !items.some((item) => item.status !== "SUCCESS")) return;
+    const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warnBeforeLeaving);
+    return () => window.removeEventListener("beforeunload", warnBeforeLeaving);
+  }, [selecting, active, items]);
 
   const addFiles = (files: File[]) => {
     const added: SelectedMedia[] = [];
@@ -118,7 +129,7 @@ export default function MediaUpload() {
         </header>
 
         <div className="mt-6">
-          <FileDropzone onFiles={addFiles} disabled={active} />
+          <FileDropzone onFiles={addFiles} onSelectingChange={setSelecting} disabled={active} />
           <SelectedFiles items={items} onRemove={removeItem} onClear={clearItems} onRetry={retryFailed} disabled={active} />
           <UploadProgress progress={progress} active={active} />
           <UploadStatus message={status.message} success={status.success} />
