@@ -14,8 +14,8 @@ interface Props {
 export default function FileItem({ item, onRemove, onRetry, disabled }: Props) {
   const isVideo = item.file.type.startsWith("video/");
   return (
-    <li className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5">
-      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-slate-100">
+    <li className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white/90 px-3 py-2.5 shadow-sm">
+      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-indigo-50">
         {item.previewUrl ? (
           isVideo ? (
             <>
@@ -29,7 +29,7 @@ export default function FileItem({ item, onRemove, onRetry, disabled }: Props) {
             <img src={item.previewUrl} alt="" className="h-full w-full object-cover" />
           )
         ) : (
-          <div className="grid h-full w-full place-items-center text-xs font-semibold text-slate-400">
+          <div className="grid h-full w-full place-items-center text-xs font-bold text-indigo-300">
             {isVideo ? "VID" : "IMG"}
           </div>
         )}
@@ -43,7 +43,7 @@ export default function FileItem({ item, onRemove, onRetry, disabled }: Props) {
       </div>
       {item.status === "SUCCESS" && <CheckCircle2 className="h-5 w-5 text-emerald-500" aria-label="Uploaded" />}
       {item.status === "FAILED" ? (
-        <button type="button" disabled={disabled} onClick={() => onRetry(item.id)} className="grid h-9 w-9 place-items-center rounded-lg text-blue-600 hover:bg-blue-50 disabled:text-slate-400" aria-label={`Retry ${item.file.name}`}>
+        <button type="button" disabled={disabled} onClick={() => onRetry(item.id)} className="grid h-9 w-9 place-items-center rounded-lg text-indigo-600 transition hover:bg-indigo-50 disabled:text-slate-400" aria-label={`Retry ${item.file.name}`}>
           <RotateCcw className="h-4 w-4" />
         </button>
       ) : (

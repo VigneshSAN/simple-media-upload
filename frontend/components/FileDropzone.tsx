@@ -29,27 +29,27 @@ export default function FileDropzone({ onFiles, disabled }: Props) {
       onDragOver={(event) => { event.preventDefault(); if (!disabled) setDragging(true); }}
       onDragLeave={() => setDragging(false)}
       onDrop={handleDrop}
-      className={`rounded-2xl border-2 border-dashed px-5 py-7 text-center transition-colors sm:px-8 sm:py-9 ${
-        dragging ? "border-blue-500 bg-blue-100" : "border-blue-200 bg-blue-50/80"
+      className={`rounded-2xl border-2 border-dashed px-5 py-7 text-center transition-all duration-200 sm:px-8 sm:py-9 ${
+        dragging ? "border-indigo-500 bg-indigo-50 shadow-inner" : "border-indigo-200/90 bg-gradient-to-br from-indigo-50/80 via-white to-cyan-50"
       } ${disabled ? "opacity-60" : ""}`}
     >
-      <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-white text-blue-600 shadow-sm">
+      <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-white text-indigo-600 shadow-md shadow-indigo-100">
         <UploadCloud className="h-7 w-7" strokeWidth={1.8} />
       </div>
       <button
         type="button"
         disabled={disabled}
         onClick={() => combinedRef.current?.click()}
-        className="mt-4 min-h-11 text-sm font-bold text-slate-800 sm:text-base"
+        className="mt-4 min-h-11 rounded-lg px-2 text-sm font-bold text-slate-800 transition hover:text-indigo-700 disabled:cursor-not-allowed sm:text-base"
       >
         Choose photos or videos
       </button>
       <p className="mt-1 text-xs leading-5 text-slate-500">JPG, PNG, HEIC, GIF, MP4, MOV, MKV, WebM</p>
       <div className="mt-4 flex justify-center gap-2">
-        <button type="button" disabled={disabled} onClick={() => photoRef.current?.click()} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-blue-200 bg-white px-3 text-xs font-semibold text-blue-700 shadow-sm">
+        <button type="button" disabled={disabled} onClick={() => photoRef.current?.click()} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-indigo-100 bg-white/90 px-3 text-xs font-semibold text-indigo-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-50">
           <ImagePlus className="h-4 w-4" /> Photos
         </button>
-        <button type="button" disabled={disabled} onClick={() => videoRef.current?.click()} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-blue-200 bg-white px-3 text-xs font-semibold text-blue-700 shadow-sm">
+        <button type="button" disabled={disabled} onClick={() => videoRef.current?.click()} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-indigo-100 bg-white/90 px-3 text-xs font-semibold text-indigo-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-50">
           <UploadCloud className="h-4 w-4" /> Videos
         </button>
       </div>
