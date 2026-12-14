@@ -5,7 +5,7 @@ export default function UploadProgress({ progress, active }: { progress: number;
   return (
     <div className="mt-4">
       <div className="mb-1.5 flex items-center justify-between text-xs font-semibold">
-        <span className="text-slate-600">{progress === 100 ? "Upload complete" : "Uploading..."}</span>
+        <span className="text-slate-600">{active ? (progress === 100 ? "Saving files..." : "Uploading...") : "Upload finished"}</span>
         <span className="text-blue-600">{progress}%</span>
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-slate-100">

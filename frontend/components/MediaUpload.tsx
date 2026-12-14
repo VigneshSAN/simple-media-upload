@@ -74,12 +74,11 @@ export default function MediaUpload() {
     try {
       const response = await uploadMedia(targets.map((item) => item.file), setProgress);
       setItems((current) => current.map((item) => {
-        if (!targets.some((target) => target.id === item.id)) return item;
-        const uploaded = response.uploadedFiles.find((file) =>
-          file.originalName ? file.originalName === item.file.name : file.filename === item.file.name,
-        );
+        const index = targets.findIndex((target) => target.id === item.id);
+        if (index === -1) return item;
+        const uploaded = response.uploadedFiles.find((file) => file.index === index);
         if (uploaded) return { ...item, status: "SUCCESS", error: undefined };
-        const failed = response.failedFiles.find((file) => file.filename === item.file.name);
+        const failed = response.failedFiles.find((file) => file.index === index);
         return { ...item, status: "FAILED", error: failed?.error || "Upload failed" };
       }));
       setStatus({
@@ -120,7 +119,7 @@ export default function MediaUpload() {
 
         <div className="mt-6">
           <FileDropzone onFiles={addFiles} disabled={active} />
-          <SelectedFiles items={items} onRemove={removeItem} onClear={clearItems} onRetry={retryFailed} />
+          <SelectedFiles items={items} onRemove={removeItem} onClear={clearItems} onRetry={retryFailed} disabled={active} />
           <UploadProgress progress={progress} active={active} />
           <UploadStatus message={status.message} success={status.success} />
 

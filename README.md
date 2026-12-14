@@ -37,6 +37,8 @@ Select files with **Choose photos or videos**, **Photos**, or **Videos** first;
 the Upload files button becomes available once files are selected. If an open
 page does not respond after an update, reload it. Development WebSocket errors
 can prevent automatic refresh on some networks; they do not prevent uploads.
+Uploads are streamed to the laptop, so multiple files do not need to fit in
+memory. The app shows any failed files separately so they can be retried.
 
 ## Storage
 
@@ -57,7 +59,7 @@ Set a custom storage root before starting:
 UPLOAD_DIR=/Users/your-name/MyUploads npm run dev
 ```
 
-On Windows, set a custom location in PowerShell with `$env:UPLOAD_DIR = "C:\MyUploads"` before starting. The maximum size defaults to 2 GB per file and can be changed with the `MAX_FILE_SIZE` environment variable (bytes).
+On Windows, set a custom location in PowerShell with `$env:UPLOAD_DIR = "C:\MyUploads"` before starting. There is no default per-file size limit; available disk space and the filesystem's maximum file size still apply. To set a limit, use the `MAX_FILE_SIZE` environment variable (bytes). Keep the app open and both devices awake during large uploads. An interrupted upload must be retried from the beginning.
 
 Existing filenames are never overwritten. The app adds a numeric suffix when needed.
 
@@ -68,5 +70,6 @@ Existing filenames are never overwritten. The app adds a numeric suffix when nee
 - `npm run start` - Start production frontend and built backend.
 - `npm run typecheck` - Run TypeScript checks.
 - `npm run lint` - Run frontend linting.
+- `npm test` - Test backend storage and the streaming upload proxy.
 
 The backend listens on `0.0.0.0:4000`. It is intended for a trusted local Wi-Fi network, not public internet exposure.

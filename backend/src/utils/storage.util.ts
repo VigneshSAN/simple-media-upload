@@ -18,8 +18,12 @@ export function isDiskSpaceAvailable(requiredBytes: number): boolean {
     const stats = fs.statfsSync(UPLOAD_DIR);
     const available = stats.bavail * stats.bsize;
     return available > requiredBytes + 128 * 1024 * 1024;
-  } catch {
-    return true;
+  } catch (error) {
+    if (error instanceof Error && "code" in error && (error.code === "ENOSYS" || error.code === "ENOTSUP")) {
+      console.warn("Disk-space checks are unavailable on this filesystem.");
+      return true;
+    }
+    throw error;
   }
 }
 

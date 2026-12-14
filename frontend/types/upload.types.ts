@@ -9,6 +9,7 @@ export interface SelectedMedia {
 }
 
 export interface UploadedFile {
+  index: number;
   filename: string;
   originalName?: string;
   type: "PHOTO" | "VIDEO";
@@ -17,6 +18,7 @@ export interface UploadedFile {
 }
 
 export interface FailedFile {
+  index: number;
   filename: string;
   type: "PHOTO" | "VIDEO" | "UNKNOWN";
   size: number;

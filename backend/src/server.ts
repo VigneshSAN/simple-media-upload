@@ -15,7 +15,7 @@ app.use("/api", uploadRouter);
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
 app.use(errorMiddleware);
 
-app.listen(PORT, "0.0.0.0", () => {
+const server = app.listen(PORT, "0.0.0.0", () => {
   const lanAddress = getLanIpv4();
   console.log("\nSimple Media Upload Started!");
   console.log(`Desktop: http://localhost:3000`);
@@ -23,3 +23,5 @@ app.listen(PORT, "0.0.0.0", () => {
   if (lanAddress) console.log(`Mobile: http://${lanAddress}:3000`);
   console.log(`Files will be saved to: ${UPLOAD_DIR}\n`);
 });
+server.requestTimeout = 0;
+server.setTimeout(5 * 60 * 1000);

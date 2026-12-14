@@ -8,9 +8,10 @@ interface Props {
   item: SelectedMedia;
   onRemove: (id: string) => void;
   onRetry: (id: string) => void;
+  disabled: boolean;
 }
 
-export default function FileItem({ item, onRemove, onRetry }: Props) {
+export default function FileItem({ item, onRemove, onRetry, disabled }: Props) {
   const isVideo = item.file.type.startsWith("video/");
   return (
     <li className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5">
@@ -42,12 +43,12 @@ export default function FileItem({ item, onRemove, onRetry }: Props) {
       </div>
       {item.status === "SUCCESS" && <CheckCircle2 className="h-5 w-5 text-emerald-500" aria-label="Uploaded" />}
       {item.status === "FAILED" ? (
-        <button type="button" onClick={() => onRetry(item.id)} className="grid h-9 w-9 place-items-center rounded-lg text-blue-600 hover:bg-blue-50" aria-label={`Retry ${item.file.name}`}>
+        <button type="button" disabled={disabled} onClick={() => onRetry(item.id)} className="grid h-9 w-9 place-items-center rounded-lg text-blue-600 hover:bg-blue-50 disabled:text-slate-400" aria-label={`Retry ${item.file.name}`}>
           <RotateCcw className="h-4 w-4" />
         </button>
       ) : (
         item.status !== "UPLOADING" && (
-          <button type="button" onClick={() => onRemove(item.id)} className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-red-500" aria-label={`Remove ${item.file.name}`}>
+          <button type="button" disabled={disabled} onClick={() => onRemove(item.id)} className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-red-500 disabled:opacity-50" aria-label={`Remove ${item.file.name}`}>
             <Trash2 className="h-4 w-4" />
           </button>
         )

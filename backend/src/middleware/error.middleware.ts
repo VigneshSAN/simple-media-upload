@@ -5,11 +5,18 @@ export const errorMiddleware: ErrorRequestHandler = (error, _req, res, _next) =>
   if (error instanceof multer.MulterError) {
     const message = error.code === "LIMIT_FILE_SIZE"
       ? "A file exceeds the maximum allowed size"
-      : "Invalid multipart upload";
-    res.status(413).json({ success: false, message, uploadedFiles: [], failedFiles: [] });
+      : error.code === "LIMIT_FILE_COUNT"
+        ? "You can upload up to 100 files at a time"
+        : "Invalid multipart upload";
+    const status = error.code === "LIMIT_FILE_SIZE" || error.code === "LIMIT_FILE_COUNT" ? 413 : 400;
+    res.status(status).json({ success: false, message, uploadedFiles: [], failedFiles: [] });
     return;
   }
-  const message = error instanceof Error ? error.message : "An unexpected server error occurred";
+  if (error instanceof Error && "code" in error && error.code === "ENOSPC") {
+    console.error("Upload failed: disk is full.", error);
+    res.status(507).json({ success: false, message: "Not enough free disk space for this upload.", uploadedFiles: [], failedFiles: [] });
+    return;
+  }
+  console.error("Upload request failed:", error);
   res.status(500).json({ success: false, message: "Server error", uploadedFiles: [], failedFiles: [] });
-  void message;
 };

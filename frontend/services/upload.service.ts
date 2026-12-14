@@ -12,18 +12,24 @@ export function uploadMedia(
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
     };
-    xhr.onreadystatechange = () => {
-      if (xhr.readyState !== XMLHttpRequest.DONE) return;
+    xhr.onload = () => {
+      let response: UploadResponse;
       try {
-        const response = JSON.parse(xhr.responseText) as UploadResponse;
-        if (xhr.status >= 200 && xhr.status < 300) resolve(response);
-        else if (xhr.status === 207) resolve(response);
-        else reject(new Error(response.message || "Upload failed"));
+        response = JSON.parse(xhr.responseText) as UploadResponse;
       } catch {
-        reject(new Error("The server returned an invalid response"));
+        reject(new Error(`The upload server returned an unexpected response (HTTP ${xhr.status}).`));
+        return;
       }
+      if (!response || typeof response !== "object") {
+        reject(new Error("The upload server returned an invalid response."));
+      } else if (xhr.status < 200 || xhr.status >= 300) {
+        reject(new Error(response.message || `Upload failed (HTTP ${xhr.status}).`));
+      } else if (!Array.isArray(response.uploadedFiles) || !Array.isArray(response.failedFiles)) {
+        reject(new Error("The upload server returned an invalid response."));
+      } else resolve(response);
     };
     xhr.onerror = () => reject(new Error("Network interruption. Check that the laptop server is running."));
+    xhr.onabort = () => reject(new Error("The upload was interrupted."));
     xhr.open("POST", "/api/upload");
     xhr.send(formData);
   });

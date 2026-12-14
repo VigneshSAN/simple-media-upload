@@ -28,4 +28,14 @@ export const PORT = Number(process.env.PORT || 4000);
 export const UPLOAD_DIR = process.env.UPLOAD_DIR
   ? path.resolve(process.env.UPLOAD_DIR)
   : defaultUploadDirectory();
-export const MAX_FILE_SIZE = Number(process.env.MAX_FILE_SIZE || 2 * 1024 * 1024 * 1024);
+
+function maxFileSize(): number {
+  if (process.env.MAX_FILE_SIZE === undefined) return Infinity;
+  const size = Number(process.env.MAX_FILE_SIZE);
+  if (!Number.isSafeInteger(size) || size <= 0) {
+    throw new Error("MAX_FILE_SIZE must be a positive whole number of bytes.");
+  }
+  return size;
+}
+
+export const MAX_FILE_SIZE = maxFileSize();
