@@ -15,6 +15,7 @@ export default function MediaUpload() {
   const [active, setActive] = useState(false);
   const [selecting, setSelecting] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [uploadSpeed, setUploadSpeed] = useState<number | null>(null);
   const [status, setStatus] = useState<{ message: string; success: boolean | null }>({ message: "", success: null });
   const itemsRef = useRef(items);
 
@@ -70,6 +71,7 @@ export default function MediaUpload() {
     items.forEach((item) => { if (item.previewUrl) URL.revokeObjectURL(item.previewUrl); });
     setItems([]);
     setProgress(0);
+    setUploadSpeed(null);
     setStatus({ message: "", success: null });
   };
 
@@ -77,13 +79,17 @@ export default function MediaUpload() {
     if (active || targets.length === 0) return;
     setActive(true);
     setProgress(0);
+    setUploadSpeed(null);
     setStatus({ message: "", success: null });
     setItems((current) => current.map((item) =>
       targets.some((target) => target.id === item.id) ? { ...item, status: "UPLOADING", error: undefined } : item,
     ));
 
     try {
-      const response = await uploadMedia(targets.map((item) => item.file), setProgress);
+      const response = await uploadMedia(targets.map((item) => item.file), (percentage, bytesPerSecond) => {
+        if (percentage !== null) setProgress(percentage);
+        setUploadSpeed(bytesPerSecond);
+      });
       setItems((current) => current.map((item) => {
         const index = targets.findIndex((target) => target.id === item.id);
         if (index === -1) return item;
@@ -106,6 +112,7 @@ export default function MediaUpload() {
       setStatus({ message, success: false });
       setProgress(0);
     } finally {
+      setUploadSpeed(null);
       setActive(false);
     }
   };
@@ -133,7 +140,7 @@ export default function MediaUpload() {
         <div className="mt-7">
           <FileDropzone onFiles={addFiles} onSelectingChange={setSelecting} disabled={active} />
           <SelectedFiles items={items} onRemove={removeItem} onClear={clearItems} onRetry={retryFailed} disabled={active} />
-          <UploadProgress progress={progress} active={active} />
+          <UploadProgress progress={progress} active={active} uploadSpeed={uploadSpeed} />
           <UploadStatus message={status.message} success={status.success} />
 
           <button

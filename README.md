@@ -52,7 +52,9 @@ the Upload files button becomes available once files are selected. If an open
 page does not respond after an update, reload it. Development WebSocket errors
 can prevent automatic refresh on some networks; they do not prevent uploads.
 Uploads are streamed to the laptop, so multiple files do not need to fit in
-memory. The app shows any failed files separately so they can be retried.
+memory. During transfer, the app shows the average upload speed measured by the
+browser, not the Wi-Fi network's maximum speed. The app shows any failed files
+separately so they can be retried.
 The browser may warn before refreshing or leaving while selecting, preparing,
 or uploading files. Mobile browsers may not show this warning if the browser
 is closed or the operating system suspends it.

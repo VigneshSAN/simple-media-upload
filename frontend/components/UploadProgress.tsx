@@ -1,6 +1,12 @@
 "use client";
 
-export default function UploadProgress({ progress, active }: { progress: number; active: boolean }) {
+import { formatFileSize } from "../lib/format-file-size";
+
+export default function UploadProgress({ progress, active, uploadSpeed }: {
+  progress: number;
+  active: boolean;
+  uploadSpeed: number | null;
+}) {
   if (!active && progress === 0) return null;
   return (
     <div className="mt-4">
@@ -11,6 +17,11 @@ export default function UploadProgress({ progress, active }: { progress: number;
       <div className="h-2 overflow-hidden rounded-full bg-indigo-50">
         <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 transition-[width] duration-200" style={{ width: `${progress}%` }} />
       </div>
+      {active && progress < 100 && uploadSpeed !== null && (
+        <p className="mt-1.5 text-xs text-slate-500">
+          Average upload speed: {uploadSpeed > 0 && uploadSpeed < 1 ? "<1 B" : formatFileSize(uploadSpeed)}/s
+        </p>
+      )}
     </div>
   );
 }
