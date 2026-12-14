@@ -33,7 +33,7 @@ export function processUploadedFiles(files: Express.Multer.File[]) {
       const validationError = validateMediaFile(file);
       if (validationError) throw new Error(validationError);
 
-      const destination = uniqueDestination(file.path, file.originalname, type);
+      const destination = uniqueDestination(file.originalname);
       fs.renameSync(file.path, destination);
       uploadedFiles.push({
         index,

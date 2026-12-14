@@ -55,8 +55,7 @@ moved. Existing files in the former `~/MediaUploads` location are not moved.
 
 ```text
 MediaUploads/
-  Photos/YYYY/MM/
-  Videos/YYYY/MM/
+  YYYY/
   Temp/
 ```
 

@@ -2,13 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { UPLOAD_DIR } from "../config/environment";
-import { MediaType } from "./file-validation.util";
 
 export function ensureStorageDirectories(): void {
   for (const directory of [
     UPLOAD_DIR,
-    path.join(UPLOAD_DIR, "Photos"),
-    path.join(UPLOAD_DIR, "Videos"),
     path.join(UPLOAD_DIR, "Temp"),
   ]) fs.mkdirSync(directory, { recursive: true });
 }
@@ -32,12 +29,10 @@ export function safeBaseName(filename: string): string {
   return base || "media";
 }
 
-export function uniqueDestination(tempPath: string, originalName: string, type: MediaType): string {
+export function uniqueDestination(originalName: string): string {
   const now = new Date();
   const year = String(now.getFullYear());
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const folder = type === "PHOTO" ? "Photos" : "Videos";
-  const destinationDirectory = path.join(UPLOAD_DIR, folder, year, month);
+  const destinationDirectory = path.join(UPLOAD_DIR, year);
   fs.mkdirSync(destinationDirectory, { recursive: true });
 
   const safeName = safeBaseName(originalName);
