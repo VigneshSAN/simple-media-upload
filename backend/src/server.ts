@@ -24,4 +24,4 @@ const server = app.listen(PORT, "0.0.0.0", () => {
   console.log(`Files will be saved to: ${UPLOAD_DIR}\n`);
 });
 server.requestTimeout = 0;
-server.setTimeout(5 * 60 * 1000);
+server.setTimeout(0);
