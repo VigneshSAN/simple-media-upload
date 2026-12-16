@@ -85,36 +85,57 @@ export default function MediaUpload() {
       targets.some((target) => target.id === item.id) ? { ...item, status: "UPLOADING", error: undefined } : item,
     ));
 
-    try {
-      const response = await uploadMedia(targets.map((item) => item.file), (percentage, bytesPerSecond) => {
-        if (percentage !== null) setProgress(percentage);
-        setUploadSpeed(bytesPerSecond);
-      });
-      setItems((current) => current.map((item) => {
-        const index = targets.findIndex((target) => target.id === item.id);
-        if (index === -1) return item;
-        const uploaded = response.uploadedFiles.find((file) => file.index === index);
-        if (uploaded) return { ...item, status: "SUCCESS", error: undefined };
-        const failed = response.failedFiles.find((file) => file.index === index);
-        return { ...item, status: "FAILED", error: failed?.error || "Upload failed" };
-      }));
-      setStatus({
-        message: response.success
-          ? `${response.uploadedFiles.length} file${response.uploadedFiles.length === 1 ? "" : "s"} uploaded successfully`
-          : `${response.uploadedFiles.length} uploaded · ${response.failedFiles.length} failed`,
-        success: response.success,
-      });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Upload failed";
-      setItems((current) => current.map((item) =>
-        targets.some((target) => target.id === item.id) ? { ...item, status: "FAILED", error: message } : item,
-      ));
-      setStatus({ message, success: false });
-      setProgress(0);
-    } finally {
-      setUploadSpeed(null);
-      setActive(false);
+    const batchSize = 20;
+    const totalBytes = targets.reduce((total, item) => total + item.file.size, 0);
+    let completedBytes = 0;
+    let uploadedCount = 0;
+    let failedCount = 0;
+
+    for (let offset = 0; offset < targets.length; offset += batchSize) {
+      const batch = targets.slice(offset, offset + batchSize);
+      const batchBytes = batch.reduce((total, item) => total + item.file.size, 0);
+
+      try {
+        const response = await uploadMedia(batch.map((item) => item.file), (percentage, bytesPerSecond) => {
+          if (percentage !== null) {
+            const uploadedInBatch = batchBytes * percentage / 100;
+            setProgress(totalBytes > 0
+              ? Math.min(99, Math.round((completedBytes + uploadedInBatch) * 100 / totalBytes))
+              : 0);
+          }
+          setUploadSpeed(bytesPerSecond);
+        });
+
+        uploadedCount += response.uploadedFiles.length;
+        failedCount += response.failedFiles.length;
+        setItems((current) => current.map((item) => {
+          const index = batch.findIndex((target) => target.id === item.id);
+          if (index === -1) return item;
+          const uploaded = response.uploadedFiles.find((file) => file.index === index);
+          if (uploaded) return { ...item, status: "SUCCESS", error: undefined };
+          const failed = response.failedFiles.find((file) => file.index === index);
+          return { ...item, status: "FAILED", error: failed?.error || "Upload failed" };
+        }));
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "Upload failed";
+        failedCount += batch.length;
+        setItems((current) => current.map((item) =>
+          batch.some((target) => target.id === item.id) ? { ...item, status: "FAILED", error: message } : item,
+        ));
+      }
+
+      completedBytes += batchBytes;
+      setProgress(totalBytes > 0 ? Math.round(completedBytes * 100 / totalBytes) : 100);
     }
+
+    setStatus({
+      message: failedCount === 0
+        ? `${uploadedCount} file${uploadedCount === 1 ? "" : "s"} uploaded successfully`
+        : `${uploadedCount} uploaded · ${failedCount} failed`,
+      success: failedCount === 0,
+    });
+    setUploadSpeed(null);
+    setActive(false);
   };
 
   const retryFailed = (id: string) => {

@@ -30,6 +30,5 @@ export const uploadMiddleware = multer({
   dest: tempDirectory,
   limits: {
     fileSize: MAX_FILE_SIZE,
-    files: 100,
   },
 });

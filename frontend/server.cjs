@@ -62,7 +62,7 @@ const server = http.createServer((request, response) => {
   });
 });
 server.requestTimeout = 0;
-server.setTimeout(5 * 60 * 1000);
+server.setTimeout(0);
 const app = next({ dev, hostname, port, httpServer: server });
 const handle = app.getRequestHandler();
 

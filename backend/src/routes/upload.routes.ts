@@ -3,4 +3,4 @@ import { checkUploadSpace, uploadMiddleware } from "../middleware/upload.middlew
 import { uploadFiles } from "../controllers/upload.controller";
 
 export const uploadRouter = Router();
-uploadRouter.post("/upload", checkUploadSpace, uploadMiddleware.array("files", 100), uploadFiles);
+uploadRouter.post("/upload", checkUploadSpace, uploadMiddleware.array("files"), uploadFiles);

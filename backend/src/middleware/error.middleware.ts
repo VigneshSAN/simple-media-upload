@@ -5,11 +5,21 @@ export const errorMiddleware: ErrorRequestHandler = (error, _req, res, _next) =>
   if (error instanceof multer.MulterError) {
     const message = error.code === "LIMIT_FILE_SIZE"
       ? "A file exceeds the maximum allowed size"
-      : error.code === "LIMIT_FILE_COUNT"
-        ? "You can upload up to 100 files at a time"
-        : "Invalid multipart upload";
-    const status = error.code === "LIMIT_FILE_SIZE" || error.code === "LIMIT_FILE_COUNT" ? 413 : 400;
+      : "Invalid multipart upload";
+    const status = error.code === "LIMIT_FILE_SIZE" ? 413 : 400;
     res.status(status).json({ success: false, message, uploadedFiles: [], failedFiles: [] });
+    return;
+  }
+  if (error instanceof Error && (
+    error.message === "Unexpected end of form"
+    || error.message === "Request aborted"
+  )) {
+    res.status(400).json({
+      success: false,
+      message: "Upload interrupted before it completed. Please retry.",
+      uploadedFiles: [],
+      failedFiles: [],
+    });
     return;
   }
   if (error instanceof Error && "code" in error && error.code === "ENOSPC") {
